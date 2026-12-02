@@ -17,6 +17,7 @@ END_DATE = "2025-12-31"
 TIMEOUT_SECONDS = 30
 FROST_LIMIT = 0
 HOT_LIMIT = 25
+HEAVY_RAIN_LIMIT = 10
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "turku_weather.csv"
@@ -70,6 +71,7 @@ def yearly_summary(df: pd.DataFrame) -> pd.DataFrame:
         total_precip=("precip", "sum"),
         frost_days=("temp_min", lambda values: (values < FROST_LIMIT).sum()),
         hot_days=("temp_max", lambda values: (values >= HOT_LIMIT).sum()),
+        rainy_days=("precip", lambda values: (values > 10).sum())
     )
     return pd.DataFrame(summary)
 

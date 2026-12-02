@@ -5,7 +5,7 @@ A small data analysis project in Python. It downloads three years of daily weath
 ## What it does
 
 - Downloads daily temperature and precipitation data for 2023-2025 and caches it in a CSV file
-- Builds a yearly summary: mean temperature, total precipitation, frost days and hot days
+- Builds a yearly summary: mean temperature, total precipitation, frost days, hot days and days with heavy rain
 - Finds the hottest, coldest and rainiest day
 - Saves two charts: mean temperature by month and average precipitation by month
 
@@ -15,18 +15,18 @@ A small data analysis project in Python. It downloads three years of daily weath
 Weather in Turku, 2023-01-01 to 2025-12-31 (1096 days)
 
 Yearly summary
-      mean_temp  total_precip  frost_days  hot_days
+      mean_temp  total_precip  frost_days  hot_days  rainy_days
 year
-2023        6.3         968.9         152        11
-2024        7.1         942.6         131        17
-2025        7.7         803.2         107        21
+2023        6.3         968.9         152        11          28
+2024        7.1         942.6         131        17          29
+2025        7.7         803.2         107        21          17
 
 Hottest day: 2023-08-07 (30.5 °C)
 Coldest day: 2024-01-07 (-22.9 °C)
 Rainiest day: 2025-08-01 (40.1 mm)
 ```
 
-A frost day is a day with a minimum temperature below 0 °C. A hot day is a day with a maximum temperature of 25 °C or more.
+A frost day is a day with a minimum temperature below 0 °C. A hot day is a day with a maximum temperature of 25 °C or more. A rainy day is a day with more than 10 mm of precipitation.
 
 ![Mean temperature by month](charts/monthly_temperature.png)
 
